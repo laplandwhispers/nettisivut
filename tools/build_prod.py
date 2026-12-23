@@ -159,7 +159,7 @@ body = body.replace('href="Inari.html"', 'href="/inari/"').replace(PRIVACY_LINK.
 body = form(body, 'kilpisjarvi', [('f-name', 'name', 1), ('f-email', 'email', 1), ('f-house', 'house', 0), ('f-guests', 'guests', 0), ('f-dates', 'dates', 0), ('f-country', 'country', 0)], 'Send request')
 assert '/_blob/' not in body, re.findall(r'/_blob/\S+', body)[:3]
 home = finish(head('Lapland Whispers – Private log villa in Kilpisjärvi, Finnish Lapland',
-                   'A private log villa for six under Saana fell in Kilpisjärvi, about two hours from Tromsø, and an off-grid A-frame by a lake in Inari. No resort, no queues, no tour buses.',
+                   'A private log villa for six under Saana fell in Kilpisjärvi, two to two and a half hours from Tromsø, and an off-grid A-frame by a lake in Inari. No resort, no queues, no tour buses.',
                    '/', '<link rel="preload" as="image" href="/assets/poster.webp">\n'), css, body)
 open(f'{OUT}/index.html', 'w', encoding='utf-8').write(home)
 
@@ -183,7 +183,7 @@ PRIV = '''<main class="doc">
 <h2>Who is responsible</h2>
 <p>Acar Concepts Oy (business ID 3610072-4), Kouvola, Finland, operates Lapland Whispers and is the controller of your personal data. Contact: <a href="mailto:bookings@laplandwhispers.com">bookings@laplandwhispers.com</a>.</p>
 <h2>What we collect and why</h2>
-<p>When you send a request or a project proposal we receive what you type into the form: your name, email address, country, dates, group size and message. We use it to answer you and, if you book, to arrange your stay. The legal basis is taking steps at your request before entering into a contract.</p>
+<p>When you send a request or a project proposal we receive what you type into the form: your name, email address, country, dates, group size and message. We also note the country the form was sent from. We use it to answer you and, if you book, to arrange your stay. The legal basis is taking steps at your request before entering into a contract.</p>
 <h2>How long we keep it</h2>
 <p>Requests that do not lead to a booking are deleted within 24 months. Booking records are kept for as long as Finnish accounting law requires.</p>
 <h2>Who processes it</h2>

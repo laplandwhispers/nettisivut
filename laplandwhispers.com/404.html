@@ -60,7 +60,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (min-width:721px) and (min-aspect-ratio:145/100) and (max-aspect-ratio:29/10) and (prefers-reduced-motion:no-preference){.reel>.fr{position:sticky;bottom:clamp(0px,calc(100vh - var(--frame)),14vw)}}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.hd-lang{display:none}
 .sounding>*:not(video):not(.mute){display:none!important}
 .sounding>video{object-fit:contain!important}
 .mute{position:absolute;z-index:3;top:18px;inset-inline-end:var(--pad)}
@@ -76,6 +75,7 @@ select option{color:#0a0f16}
 .doc p,.doc ul{margin:0 0 1em}
 .doc ul{padding-inline-start:1.2em}
 </style>
+<link rel="stylesheet" href="/css/lang.css">
 </head>
 <body>
 <div id="top" class="reel" style="width: 100%; background: var(--pine); color: #f4f5f6; display: block; position: relative">
@@ -86,26 +86,20 @@ select option{color:#0a0f16}
 <a href="/inari/" style="padding: 13px 0; text-decoration: none">Inari</a>
 <a href="https://www.youtube.com/@laplandwhispers/live" style="padding: 13px 0; text-decoration: none">Live</a>
 </nav>
-<div class="hd-lang" style="position: relative">
-<button type="button" aria-expanded="false" style="min-height: 44px; padding: 0 4px; display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; cursor: pointer; font-size: 13px; letter-spacing: 0.02em; color: #ffffff">
+<details class="hd-lang">
+<summary aria-label="Language: English">
 <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" style="flex: none"><circle cx="8" cy="8" r="6.5"></circle><path d="M1.5 8h13M8 1.5c2.2 2 2.2 11 0 13M8 1.5c-2.2 2-2.2 11 0 13"></path></svg>
-<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Language</span>
 <span>EN</span>
-</button>
-<div role="group" aria-label="Language" style="display: none; position: absolute; z-index: 5; top: 100%; inset-inline-end: 0; flex-direction: column; min-width: 148px; padding: 6px 0; background: var(--pine); border: 1px solid rgba(244,245,246,0.22); text-shadow: none">
-
-<button type="button" aria-pressed="true" style="min-height: 44px; padding: 0 18px; border: 0; background: none; cursor: pointer; text-align: start; font-size: 14px; color: #ffffff">English</button>
-
-<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border: 0; background: none; cursor: pointer; text-align: start; font-size: 14px; color: rgba(255,255,255,0.74)">日本語</button>
-
-<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border: 0; background: none; cursor: pointer; text-align: start; font-size: 14px; color: rgba(255,255,255,0.74)">中文</button>
-
-<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border: 0; background: none; cursor: pointer; text-align: start; font-size: 14px; color: rgba(255,255,255,0.74)">한국어</button>
-
-<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border: 0; background: none; cursor: pointer; text-align: start; font-size: 14px; color: rgba(255,255,255,0.74)">العربية</button>
-
+</summary>
+<div class="langs">
+<a href="/" lang="en" hreflang="en" aria-current="true">English</a>
+<a href="/fi/" lang="fi" hreflang="fi">Suomi</a>
+<a href="/ja/" lang="ja" hreflang="ja">日本語</a>
+<a href="/zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+<a href="/ko/" lang="ko" hreflang="ko">한국어</a>
+<a href="/ar/" lang="ar" hreflang="ar">العربية</a>
 </div>
-</div>
+</details>
 <a class="hd-cta btn" href="/#enquire" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; min-height: 44px; padding: 0 22px; border: 1px solid rgba(244,245,246,0.62); border-radius: 0; background: transparent; color: #f4f5f6; cursor: pointer; font-family: var(--facts); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; padding: 0 18px">Request dates</a>
 </header><main class="doc">
 <h1>This page doesn't exist. Saana is still there.</h1>

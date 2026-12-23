@@ -1,0 +1,32 @@
+/* Language menu and per-language typography. */
+.hd-lang{position:relative}
+.hd-lang summary{list-style:none;min-height:44px;padding:0 4px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;letter-spacing:.02em;color:#fff}
+.hd-lang summary::-webkit-details-marker{display:none}
+.langs{position:absolute;z-index:5;top:100%;inset-inline-end:0;display:flex;flex-direction:column;min-width:148px;padding:6px 0;background:var(--pine);border:1px solid rgba(244,245,246,.22);text-shadow:none}
+.langs a{min-height:44px;padding:0 18px;display:flex;align-items:center;font-size:14px;text-decoration:none;color:rgba(255,255,255,.78)}
+.langs a:hover,.langs a[aria-current]{color:#fff}
+.langs a[aria-current]{text-decoration:underline}
+
+/* Finnish words are long: give the largest lines a little less size. */
+:lang(fi) h2{hyphens:manual}
+
+/* Scripts the site fonts do not cover use the reader's own system fonts. */
+:root:lang(ja){--voice:'Newsreader','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;--facts:'Albert Sans','Hiragino Sans','Yu Gothic','Noto Sans CJK JP','Noto Sans JP',sans-serif}
+:root:lang(zh){--voice:'Newsreader','Songti SC','Noto Serif CJK SC','Noto Serif SC','SimSun',serif;--facts:'Albert Sans','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC',sans-serif}
+:root:lang(ko){--voice:'Newsreader','AppleMyungjo','Noto Serif CJK KR','Noto Serif KR','Batang',serif;--facts:'Albert Sans','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR','Noto Sans KR',sans-serif}
+:root:lang(ar){--voice:'Newsreader','Geeza Pro','Noto Naskh Arabic','Segoe UI',serif;--facts:'Albert Sans','Geeza Pro','Noto Sans Arabic','Segoe UI',sans-serif}
+
+/* Tight Latin tracking and leading break these scripts. The wordmark stays as it is. */
+:root:is(:lang(ja),:lang(zh),:lang(ko),:lang(ar)) :is(h1,h2,p,dt,dd,label,figcaption,.btn,.cap span){letter-spacing:0!important}
+:root:is(:lang(ja),:lang(zh),:lang(ko)) :is(h1,h2,.cap p){line-height:1.28!important}
+:root:lang(ar) :is(h1,h2,.cap p){line-height:1.4!important}
+:root:is(:lang(ja),:lang(zh),:lang(ko),:lang(ar)) .cap span{line-height:1.5!important}
+:root:lang(ko) body{word-break:keep-all}
+:root:lang(ja) :is(h1,h2,.cap span,.cap p){word-break:auto-phrase}
+:root:is(:lang(ja),:lang(zh)) .brk{display:inline}
+
+/* The hidden trap field must not widen right-to-left pages. */
+.hp{left:auto!important;inset-inline-start:0;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:380px){.hd-lang summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.hd-lang summary{min-width:44px;box-sizing:border-box;justify-content:center}}
+dt{flex:none;white-space:nowrap}
+:root:lang(ja) :is(p,dd){word-break:auto-phrase}
